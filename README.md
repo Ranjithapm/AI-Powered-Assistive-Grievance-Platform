@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI-Powered Grievance Portal
 
 ## Overview
@@ -91,3 +92,6 @@ AI_GrievancePortal/
 4. **Run the Application:**
    - **Backend:** `npm run dev` (from the `/backend` directory)
    - **Frontend:** `npm run dev` (from the `/frontend` directory)
+=======
+# AI-Powered-Assistive-Grievance-Platform
+>>>>>>> 1d722227fa745cfad7e53b4765412c4c6777118f
