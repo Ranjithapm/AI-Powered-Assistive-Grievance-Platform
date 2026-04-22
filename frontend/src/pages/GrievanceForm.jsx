@@ -248,7 +248,8 @@ const GrievanceForm = () => {
             });
             navigate('/dashboard');
         } catch (err) {
-            alert('Submission failed. Check your connection.');
+            console.error(err);
+            alert('Submission failed: ' + (err.response?.data?.message || err.message));
         }
     };
 

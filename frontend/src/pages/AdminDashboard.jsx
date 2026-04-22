@@ -43,7 +43,7 @@ const AdminDashboard = () => {
         try {
             setAnalyticsError(null); // Reset error
             console.log("Fetching analytics...");
-            const res = await axios.get('http://localhost:5002/api/admin/analytics', {
+            const res = await axios.get('http://localhost:5000/api/admin/analytics', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             console.log("Analytics Data Received:", res.data);
@@ -61,9 +61,9 @@ const AdminDashboard = () => {
             }
         };
         try {
-            const authRes = await axios.get('http://localhost:5002/api/admin/authorities', config);
+            const authRes = await axios.get('http://localhost:5000/api/admin/authorities', config);
             setAuthorities(authRes.data);
-            const grievRes = await axios.get('http://localhost:5002/api/grievances', config); // Admin sees all
+            const grievRes = await axios.get('http://localhost:5000/api/grievances', config); // Admin sees all
             setGrievances(grievRes.data);
         } catch (err) {
             console.error(err);
@@ -82,7 +82,7 @@ const AdminDashboard = () => {
                     Authorization: `Bearer ${token}`
                 }
             };
-            await axios.post('http://localhost:5002/api/admin/create-authority', {
+            await axios.post('http://localhost:5000/api/admin/create-authority', {
                 ...formData,
                 role: 'authority'
             }, config);
@@ -180,7 +180,7 @@ const AdminDashboard = () => {
                                             <td>{g.currentDepartment}</td>
                                             <td>
                                                 {g.photoUrl ? (
-                                                    <a href={`http://localhost:5002${g.photoUrl}`} target="_blank" rel="noopener noreferrer">View</a>
+                                                    <a href={`http://localhost:5000${g.photoUrl}`} target="_blank" rel="noopener noreferrer">View</a>
                                                 ) : '-'}
                                             </td>
                                             <td>{g.jurisdiction}</td>
